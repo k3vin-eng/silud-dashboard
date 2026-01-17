@@ -1,0 +1,422 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #0a0a0a, #111);
+  color: white;
+}
+
+/* LOGIN */
+.auth-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.login-card {
+  background: #1a1a1a;
+  padding: 30px;
+  border-radius: 10px;
+  width: 300px;
+}
+
+.login-card input,
+.login-card button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+}
+
+.login-card button {
+  background: #facc15;
+  border: none;
+  cursor: pointer;
+}
+
+/* DASHBOARD */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 30px;
+  background: #111;
+}
+
+.logout-btn {
+  background: #facc15;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.container {
+  padding: 40px;
+}
+
+.card {
+  background: #1a1a1a;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.nav-links button {
+  background: transparent;
+  border: none;
+  color: white;
+  margin-right: 15px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.nav-links button:hover {
+  color: #facc15;
+}
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+.card ul {
+  padding-left: 20px;
+}
+
+.card ul li {
+  margin-bottom: 8px;
+}
+
+.secondary-btn {
+  background: #333;
+  color: #facc15;
+  border: 1px solid #facc15;
+  padding: 8px 12px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.error {
+  color: #f87171;
+  margin-top: 10px;
+}
+.success {
+  color: #4ade80;
+  margin-top: 10px;
+}
+.card input {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  background: #111;
+  border: 1px solid #333;
+  color: white;
+  border-radius: 5px;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 220px;
+  background: #0b0b0b;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.side-logo {
+  color: #b91c1c;
+  text-align: center;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+}
+
+.sidebar button {
+  background: transparent;
+  border: none;
+  color: #ccc;
+  text-align: left;
+  padding: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.sidebar button:hover {
+  background: #1a1a1a;
+  color: #f87171;
+}
+
+.section {
+  display: none;
+  animation: fade 0.6s ease;
+}
+
+.section.active {
+  display: block;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero {
+  height: 70vh;
+  background: linear-gradient(
+      rgba(0,0,0,0.7),
+      rgba(0,0,0,0.9)
+    ),
+    url('https://images.unsplash.com/photo-1503437313881-503a91226402');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding: 40px;
+}
+
+.hero-text h1 {
+  font-size: 4rem;
+  color: #f87171;
+  margin-bottom: 10px;
+}
+
+.hero-text p {
+  font-size: 1.2rem;
+  max-width: 500px;
+  color: #ddd;
+}
+
+.card {
+  background: #111;
+  padding: 30px;
+  border-radius: 12px;
+  margin-top: 40px;
+  box-shadow: 0 0 20px #000;
+}
+
+.card h2 {
+  color: #f87171;
+  margin-bottom: 15px;
+}
+
+.card p {
+  line-height: 1.7;
+  color: #ccc;
+}
+
+
+.copla {
+  font-style: italic;
+  border-left: 4px solid #b91c1c;
+  padding-left: 15px;
+}
+
+
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-around;
+  }
+
+  .sidebar button {
+    text-align: center;
+  }
+
+  .hero-text h1 {
+    font-size: 2.5rem;
+  }
+}
+
+details summary {
+  cursor: pointer;
+  color: #f87171;
+  margin-bottom: 10px;
+}
+
+details p {
+  margin-left: 10px;
+  margin-bottom: 15px;
+}
+
+body.night-extreme {
+  background: radial-gradient(circle at center, #000, #000);
+  color: #f5f5f5;
+}
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.stat-card {
+  background: #111;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 0 20px #000;
+}
+
+.stat-card h3 {
+  font-size: 0.9rem;
+  color: #aaa;
+  margin-bottom: 10px;
+}
+
+.stat {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.stat.ok {
+  color: #4ade80;
+}
+
+.stat.secure {
+  color: #60a5fa;
+}
+.container {
+  animation: enter 0.6s ease;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+details summary {
+  cursor: pointer;
+  padding: 10px;
+  background: #0b0b0b;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  color: #f87171;
+}
+
+details p {
+  padding: 10px 15px;
+  color: #ccc;
+}
+textarea {
+  width: 100%;
+  height: 120px;
+  background: #0b0b0b;
+  color: #fff;
+  border: 1px solid #333;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+body.night-extreme {
+  background: radial-gradient(circle, #000 0%, #000 100%);
+  animation: pulseDark 4s infinite;
+}
+
+@keyframes pulseDark {
+  0% { filter: brightness(0.9); }
+  50% { filter: brightness(0.7); }
+  100% { filter: brightness(0.9); }
+}
+/* ====================== pinche css culero ======================/ */
+.admin-badge {
+  background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  box-shadow: 0 0 15px rgba(185,28,28,0.6);
+  animation: adminGlow 2s infinite;
+}
+
+@keyframes adminGlow {
+  0% { box-shadow: 0 0 10px rgba(185,28,28,0.4); }
+  50% { box-shadow: 0 0 25px rgba(185,28,28,0.9); }
+  100% { box-shadow: 0 0 10px rgba(185,28,28,0.4); }
+}
+.admin-panel {
+  margin-top: 30px;
+  padding: 20px;
+  border: 2px dashed #b91c1c;
+  border-radius: 12px;
+  background: rgba(127,29,29,0.15);
+}
+
+.admin-panel h3 {
+  color: #f87171;
+  margin-bottom: 10px;
+}
+.admin-desc {
+  color: #ccc;
+  margin-bottom: 20px;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.admin-actions button {
+  background: #7f1d1d;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.admin-actions button:hover {
+  background: #b91c1c;
+}
+.role-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+  padding: 15px 20px;
+  background: linear-gradient(145deg, #0f0f0f, #1a1a1a);
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.6);
+  max-width: 400px;
+}
+
+.role-icon {
+  font-size: 32px;
+  filter: drop-shadow(0 0 5px rgba(255,255,255,0.2));
+}
+
+.role-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.role-label {
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.role-value {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 4px;
+}

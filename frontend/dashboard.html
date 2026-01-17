@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard | Silud</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="checkSession();loadRole();loadStories();startExtremeModeCheck()">
+
+  <nav class="navbar">
+    <div class="nav-left">
+      <span class="logo">Silud</span>
+      <span class="subtitle">Panel de control</span>
+      <span id="adminBadge" class="admin-badge" style="display:none">
+  🔐 ADMINISTRADOR
+</span>
+
+    </div>
+
+    <div class="nav-links">
+      <button onclick="showSection('inicio')">Inicio</button>
+      <button onclick="showSection('perfil')">Perfil</button>
+      <button onclick="showSection('historias')">Historias</button>
+      <button onclick="showSection('mitos')">Mitos</button>
+      <button onclick="showSection('coplas')">Coplas</button>
+      <button onclick="showSection('config')">Configuracion</button>
+      <button id="adminNavBtn"  onclick="showSection('admin')">
+  Admin
+</button>
+
+    </div>
+
+    <button class="logout-btn" onclick="logout()">Cerrar sesion</button>
+  </nav>
+
+  <main class="container">
+
+    <section id="inicio" class="section active">
+      <div class="hero">
+        <div class="grid dashboard-stats">
+
+          <section id="perfil" class="section">
+  <div class="card">
+    <h2>Perfil de usuario</h2>
+
+    <p><strong>Correo electronico:</strong>
+      <span id="profileEmail"></span>
+    </p>
+
+    <p><strong>Rol:</strong>
+      <span id="userRole">Cargando...</span>
+    </p>
+
+    <small style="opacity:.7">
+      Cambio de contraseña deshabilitado por seguridad.
+    </small>
+  </div>
+</section>
+
+          <div class="stat-card">
+            <h3>Estado del sistema</h3>
+            <p class="stat ok">Operativo</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>Sesion</h3>
+            <p class="stat secure">Segura</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>Usuario activo</h3>
+            <p id="userEmail"></p>
+          </div>
+
+          <div class="stat-card">
+            <h3>Hora actual</h3>
+            <p id="clock"></p>
+          </div>
+
+        </div>
+
+        <div class="hero-text">
+          <h1>Silud</h1>
+          <p>
+            Donde la noche habla,<br>
+            las sombras recuerdan<br>
+            y el terror nunca duerme.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Actividad del sistema</h2>
+        <div class="dashboard-stats">
+          <div class="stat-card">
+            <h3>Historias</h3>
+            <p class="stat" id="statStories">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Mitos</h3>
+            <p class="stat" id="statMitos">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Coplas</h3>
+            <p class="stat" id="statCoplas">0</p>
+          </div>
+        </div>
+      </div>
+    </section>
+<div class="role-card">
+  <div class="role-icon">👤</div>
+  <div class="role-info">
+    <span class="role-label">Rol de acceso</span>
+    <span id="userRole" class="role-value">Cargando...</span>
+  </div>
+</div>
+    </section>
+
+    <section id="historias" class="section">
+      <div class="card">
+        <h2>Editor de historias</h2>
+
+        <textarea id="storyText" placeholder="Escribe una historia de terror..."></textarea>
+        <button class="secondary-btn" onclick="saveStory()">Guardar historia</button>
+
+        <hr>
+        <div id="storiesContainer"></div>
+      </div>
+    </section>
+
+    <section id="mitos" class="section">
+      <div class="card">
+        <h2>Mitos urbanos</h2>
+        <p>Modulo en desarrollo</p>
+      </div>
+    </section>
+
+    <section id="coplas" class="section">
+      <div class="card">
+        <h2>Coplas de terror</h2>
+        <p class="copla">
+          No mires atras al rezar,<br>
+          que el muerto ya esta de pie.
+        </p>
+      </div>
+    </section>
+
+    <section id="config" class="section">
+      <div class="card">
+        <h2>Configuracion</h2>
+        <button onclick="toggleRain()">🌧️ Lluvia ambiente</button>
+        <button onclick="toggleExtreme()">🌑 Terror extremo</button>
+      </div>
+    </section>
+
+    <section id="admin" class="section">
+      <div class="card">
+        <h2>🔐 Panel de Administracion</h2>
+        <p>Acceso exclusivo para administradores.</p>
+
+        <div class="dashboard-stats">
+          <div class="stat-card">
+            <h3>Usuarios</h3>
+            <p class="stat">1</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>Historias</h3>
+            <p class="stat">0</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>Sistema</h3>
+            <p class="stat ok">Operativo</p>
+          </div>
+        </div>
+
+        <button onclick="loadAdminStats()">Ver informacion sensible</button>
+        <pre id="adminData"></pre>
+      </div>
+    </section>
+<section id="admin" class="section">
+  <div class="card admin-panel">
+    <h2>🔐 Panel de Administracion</h2>
+    <p>Acceso exclusivo para administradores.</p>
+
+    <div class="dashboard-stats">
+      <div class="stat-card">
+        <h3>Usuarios</h3>
+        <p>1</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Historias</h3>
+        <p id="statAdminStories">0</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Sistema</h3>
+        <p class="stat ok">Operativo</p>
+      </div>
+    </div>
+
+    <button class="secondary-btn" onclick="loadAdminStats()">
+      Ver informacion sensible
+    </button>
+
+    <pre id="adminData"></pre>
+  </div>
+</section>
+
+  </main>
+
+  <audio id="rainAudio" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_8f9b6c3c3b.mp3">
+  </audio>
+
+  <script src="main.js"></script>
+</body>
+</html>
